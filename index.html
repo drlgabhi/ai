@@ -2,64 +2,137 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Google Login Example</title>
-    <!-- 1. Load the official Google Identity Services Library -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive File & Project Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; line-height: 1.6; padding-bottom: 50px; }
+
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #1e293b; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+        nav .logo { font-size: 1.4rem; font-weight: 700; color: #38bdf8; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: 0.2s; }
+        nav a:hover { color: #38bdf8; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 70px 20px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; }
+
+        /* Common Layout Sections */
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        h2 { color: #38bdf8; margin-bottom: 20px; border-bottom: 2px solid #334155; padding-bottom: 8px; font-size: 1.8rem; }
+
+        /* Project Cards Grid */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; padding: 25px; border-radius: 10px; border: 1px solid #334155; }
+        .card h3 { color: #f1f5f9; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 0.95rem; }
+
+        /* File Upload & Storage Section */
+        .upload-area { background: #1e293b; border: 2px dashed #38bdf8; border-radius: 10px; padding: 30px; text-align: center; margin-bottom: 20px; }
+        .file-input { display: none; }
+        .upload-btn { background: #38bdf8; color: #0f172a; padding: 10px 22px; border-radius: 6px; font-weight: bold; cursor: pointer; display: inline-block; margin-top: 10px; }
+        .upload-btn:hover { background: #7dd3fc; }
+
+        /* File List Table */
+        .file-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        .file-table th, .file-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155; }
+        .file-table th { background: #0f172a; color: #38bdf8; font-weight: 600; }
+        .action-btn { background: #22c55e; color: #fff; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+        .action-btn:hover { background: #16a34a; }
+        .empty-msg { text-align: center; color: #64748b; padding: 20px; }
+    </style>
 </head>
-<body style="background: #0f172a; color: white; font-family: sans-serif; text-align: center; padding-top: 50px;">
+<body>
 
-    <h2>Welcome to My Website</h2>
-    <p>Sign up or Login with your Google account below:</p>
-    <br>
+    <nav>
+        <div class="logo">My Works & Vault</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Works</a></li>
+            <li><a href="#files">Uploaded Files</a></li>
+        </ul>
+    </nav>
 
-    <!-- 2. Google Sign-In Setup Config -->
-    <div id="g_id_onload"
-         data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
-         data-callback="handleCredentialResponse">
+    <div class="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Showcasing my works, projects, and shared files</p>
     </div>
 
-    <!-- 3. Google Sign-In Button Element -->
-    <div class="g_id_signin" 
-         data-type="standard" 
-         data-theme="outline" 
-         data-size="large" 
-         data-text="signin_with" 
-         data-shape="rectangular">
+    <div class="container" id="about">
+        <h2>About Me</h2>
+        <p>I build digital projects, manage resource repositories, and share work files seamlessly online.</p>
     </div>
 
-    <!-- Container to display user info after login -->
-    <div id="userInfo" style="margin-top: 30px;"></div>
+    <div class="container" id="projects">
+        <h2>Featured Works</h2>
+        <div class="projects-grid">
+            <div class="card">
+                <h3>Project Alpha</h3>
+                <p>Detailed project overview showcasing work scope, key accomplishments, and design specs.</p>
+            </div>
+            <div class="card">
+                <h3>Project Beta</h3>
+                <p>A secondary project breakdown highlighting tools used, results, and resources.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="files">
+        <h2>File Upload & Manager</h2>
+        
+        <div class="upload-area">
+            <p>Select documents, code snippets, or images from your device to attach to this section:</p>
+            <label for="filePicker" class="upload-btn">Choose File to Upload</label>
+            <input type="file" id="filePicker" class="file-input" multiple onchange="handleFileUpload(event)">
+        </div>
+
+        <h3>Uploaded Documents & Files</h3>
+        <table class="file-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="fileList">
+                <tr id="noFilesRow">
+                    <td colspan="4" class="empty-msg">No files uploaded yet. Select a file above!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <script>
-        // 4. Function that handles the response when the user logs in
-        function handleCredentialResponse(response) {
-            // Decodes Google's JSON Web Token (JWT)
-            const responsePayload = parseJwt(response.credential);
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const tableBody = document.getElementById('fileList');
+            const emptyRow = document.getElementById('noFilesRow');
 
-            console.log("ID: " + responsePayload.sub);
-            console.log('Full Name: ' + responsePayload.name);
-            console.log('Given Name: ' + responsePayload.given_name);
-            console.log('Image URL: ' + responsePayload.picture);
-            console.log("Email: " + responsePayload.email);
+            if (files.length > 0 && emptyRow) {
+                emptyRow.remove();
+            }
 
-            // Display welcome message on page
-            document.getElementById('userInfo').innerHTML = `
-                <h3>Logged In Successfully!</h3>
-                <img src="${responsePayload.picture}" style="border-radius: 50%; width: 80px;"><br>
-                <p><strong>Name:</strong> ${responsePayload.name}</p>
-                <p><strong>Email:</strong> ${responsePayload.email}</p>
-            `;
-        }
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const fileUrl = URL.createObjectURL(file);
+                const fileSizeKB = (file.size / 1024).toFixed(1) + ' KB';
 
-        // Helper function to decode Google's login token
-        function parseJwt(token) {
-            let base64Url = token.split('.')[1];
-            let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            let jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-            }).join(''));
-
-            return JSON.parse(jsonPayload);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${file.name}</strong></td>
+                    <td>${fileSizeKB}</td>
+                    <td>${file.type || 'Unknown'}</td>
+                    <td>
+                        <a href="${fileUrl}" download="${file.name}" class="action-btn">Download</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
         }
     </script>
 </body>
