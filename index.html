@@ -3,74 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>its me abhay sahurya</title>
+    <title>Interactive File & Project Portfolio</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-        
-        nav { display: flex; justify-content: space-between; padding: 20px 10%; background: #1e293b; position: sticky; top: 0; }
-        nav .logo { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; line-height: 1.6; padding-bottom: 50px; }
+
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #1e293b; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+        nav .logo { font-size: 1.4rem; font-weight: 700; color: #38bdf8; }
         nav ul { display: flex; list-style: none; gap: 20px; }
-        nav a { color: #f8fafc; text-decoration: none; font-weight: 500; }
+        nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: 0.2s; }
+        nav a:hover { color: #38bdf8; }
 
-        .hero { text-align: center; padding: 100px 20px; }
-        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
-        .hero p { color: #94a3b8; font-size: 1.2rem; margin-bottom: 20px; }
-        .btn { background: #38bdf8; color: #0f172a; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        /* Hero Section */
+        .hero { text-align: center; padding: 70px 20px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; }
 
-        .section { padding: 60px 10%; }
-        .section h2 { border-bottom: 2px solid #38bdf8; display: inline-block; margin-bottom: 30px; }
+        /* Common Layout Sections */
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        h2 { color: #38bdf8; margin-bottom: 20px; border-bottom: 2px solid #334155; padding-bottom: 8px; font-size: 1.8rem; }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: #1e293b; padding: 20px; border-radius: 8px; border: 1px solid #334155; }
-        
-        footer { text-align: center; padding: 20px; background: #020617; color: #64748b; margin-top: 40px; }
+        /* Project Cards Grid */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; padding: 25px; border-radius: 10px; border: 1px solid #334155; }
+        .card h3 { color: #f1f5f9; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 0.95rem; }
+
+        /* File Upload & Storage Section */
+        .upload-area { background: #1e293b; border: 2px dashed #38bdf8; border-radius: 10px; padding: 30px; text-align: center; margin-bottom: 20px; }
+        .file-input { display: none; }
+        .upload-btn { background: #38bdf8; color: #0f172a; padding: 10px 22px; border-radius: 6px; font-weight: bold; cursor: pointer; display: inline-block; margin-top: 10px; }
+        .upload-btn:hover { background: #7dd3fc; }
+
+        /* File List Table */
+        .file-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        .file-table th, .file-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155; }
+        .file-table th { background: #0f172a; color: #38bdf8; font-weight: 600; }
+        .action-btn { background: #22c55e; color: #fff; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+        .action-btn:hover { background: #16a34a; }
+        .empty-msg { text-align: center; color: #64748b; padding: 20px; }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">MyPortfolio</div>
+        <div class="logo">My Works & Vault</div>
         <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#projects">Works</a></li>
+            <li><a href="#files">Uploaded Files</a></li>
         </ul>
     </nav>
 
-    <section class="hero">
-        <h1>Hi, I'm [Your Name] 👋</h1>
-        <p>Full-Stack Developer & Creator</p>
-        <a href="#projects" class="btn">View My Work</a>
-    </section>
+    <div class="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Showcasing my works, projects, and shared files</p>
+    </div>
 
-    <section id="about" class="section">
+    <div class="container" id="about">
         <h2>About Me</h2>
-        <p>Welcome to my portfolio! I build web applications, design digital experiences, and work with modern technologies like HTML, CSS, JavaScript, and cloud infrastructure.</p>
-    </section>
+        <p>I build digital projects, manage resource repositories, and share work files seamlessly online.</p>
+    </div>
 
-    <section id="projects" class="section">
-        <h2>Featured Projects</h2>
-        <div class="grid">
+    <div class="container" id="projects">
+        <h2>Featured Works</h2>
+        <div class="projects-grid">
             <div class="card">
-                <h3>Cloud File Storage App</h3>
-                <p>A drag-and-drop cloud file manager supporting uploads, downloads, and secure link sharing.</p>
+                <h3>Project Alpha</h3>
+                <p>Detailed project overview showcasing work scope, key accomplishments, and design specs.</p>
             </div>
             <div class="card">
-                <h3>Personal Brand Site</h3>
-                <p>A fully responsive portfolio built with modern design principles and fast load speeds.</p>
+                <h3>Project Beta</h3>
+                <p>A secondary project breakdown highlighting tools used, results, and resources.</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section id="contact" class="section">
-        <h2>Get In Touch</h2>
-        <p>Email: <a href="mailto:your-email@example.com" style="color: #38bdf8;">your-email@example.com</a></p>
-    </section>
+    <div class="container" id="files">
+        <h2>File Upload & Manager</h2>
+        
+        <div class="upload-area">
+            <p>Select documents, code snippets, or images from your device to attach to this section:</p>
+            <label for="filePicker" class="upload-btn">Choose File to Upload</label>
+            <input type="file" id="filePicker" class="file-input" multiple onchange="handleFileUpload(event)">
+        </div>
 
-    <footer>
-        <p>&copy; 2026 Your Name. All rights reserved.</p>
-    </footer>
+        <h3>Uploaded Documents & Files</h3>
+        <table class="file-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="fileList">
+                <tr id="noFilesRow">
+                    <td colspan="4" class="empty-msg">No files uploaded yet. Select a file above!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
+    <script>
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const tableBody = document.getElementById('fileList');
+            const emptyRow = document.getElementById('noFilesRow');
+
+            if (files.length > 0 && emptyRow) {
+                emptyRow.remove();
+            }
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const fileUrl = URL.createObjectURL(file);
+                const fileSizeKB = (file.size / 1024).toFixed(1) + ' KB';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${file.name}</strong></td>
+                    <td>${fileSizeKB}</td>
+                    <td>${file.type || 'Unknown'}</td>
+                    <td>
+                        <a href="${fileUrl}" download="${file.name}" class="action-btn">Download</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+        }
+    </script>
 </body>
 </html>
