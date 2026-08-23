@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>its me abhay sahurya</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+        
+        nav { display: flex; justify-content: space-between; padding: 20px 10%; background: #1e293b; position: sticky; top: 0; }
+        nav .logo { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: #f8fafc; text-decoration: none; font-weight: 500; }
+
+        .hero { text-align: center; padding: 100px 20px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; margin-bottom: 20px; }
+        .btn { background: #38bdf8; color: #0f172a; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+
+        .section { padding: 60px 10%; }
+        .section h2 { border-bottom: 2px solid #38bdf8; display: inline-block; margin-bottom: 30px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; padding: 20px; border-radius: 8px; border: 1px solid #334155; }
+        
+        footer { text-align: center; padding: 20px; background: #020617; color: #64748b; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MyPortfolio</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Hi, I'm [Your Name] 👋</h1>
+        <p>Full-Stack Developer & Creator</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>Welcome to my portfolio! I build web applications, design digital experiences, and work with modern technologies like HTML, CSS, JavaScript, and cloud infrastructure.</p>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>Featured Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Cloud File Storage App</h3>
+                <p>A drag-and-drop cloud file manager supporting uploads, downloads, and secure link sharing.</p>
+            </div>
+            <div class="card">
+                <h3>Personal Brand Site</h3>
+                <p>A fully responsive portfolio built with modern design principles and fast load speeds.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Get In Touch</h2>
+        <p>Email: <a href="mailto:your-email@example.com" style="color: #38bdf8;">your-email@example.com</a></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Your Name. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
